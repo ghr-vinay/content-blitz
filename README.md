@@ -224,7 +224,7 @@ search:
 
 image:
   size: "1024x1024"      # 1024x1024 | 1792x1024 | 1024x1792
-  quality: standard      # standard | hd
+  quality: auto      # options: low | medium | high | auto
 
 eval:
   enabled: true          # set to false to skip evaluation entirely

@@ -150,7 +150,7 @@ class Config:
 
     @property
     def image_quality(self) -> str:
-        return self._data.get("services", {}).get("image", {}).get("quality", "standard")
+        return self._data.get("services", {}).get("image", {}).get("quality", "auto")
 
     @property
     def eval_enabled(self) -> bool:

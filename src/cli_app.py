@@ -85,7 +85,7 @@ def _print_result(result: AgentState) -> None:
         img = result.image_result
         print(f"\n🖼️   IMAGE GENERATED")
         print(f"Prompt used: {img.prompt_used}")
-        print(f"URL: {img.url}")
+        print(f"Image: {img.url}")
 
     if result.content_strategy:
         print(f"\n🗺️   CONTENT STRATEGY\n")

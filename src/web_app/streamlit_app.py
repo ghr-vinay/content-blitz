@@ -187,15 +187,34 @@ def _render_linkedin(result: AgentState, msg_idx: int = 0) -> None:
                 st.code(lp.content + "\n\n" + " ".join(lp.hashtags))
 
 
-def _render_image(result: AgentState) -> None:
+def _render_image(result: AgentState, msg_idx: int = 0) -> None:
     img = result.image_result
     if not img:
         return
+
+    is_remote = img.url.startswith(("https://", "http://"))
     with st.expander("🖼️ Generated Image", expanded=True):
-        st.image(img.url, use_container_width=True)
+        image_data: str | bytes = img.url
+        if not is_remote:
+            try:
+                image_data = Path(img.url).read_bytes()
+            except OSError:
+                st.warning("This generated image is no longer available.")
+                return
+
+        st.image(image_data, use_container_width=True)
         st.caption(f"**Prompt used:** {img.prompt_used}")
         st.caption(f"Style: {img.style}  |  Size: {img.size}")
-        st.markdown(f"🔗 [Open full image]({img.url})")
+        if is_remote:
+            st.markdown(f"🔗 [Open full image]({img.url})")
+        else:
+            _download_button(
+                label="⬇️ Download Image",
+                data=image_data,
+                filename="generated-image.png",
+                mime="image/png",
+                key=f"dl_image_{msg_idx}",
+            )
 
 
 def _render_strategy(result: AgentState, msg_idx: int = 0) -> None:
@@ -259,7 +278,7 @@ def _render_result(result: AgentState, msg_idx: int = 0) -> None:
     _render_research(result, msg_idx)
     _render_blog(result, msg_idx)
     _render_linkedin(result, msg_idx)
-    _render_image(result)
+    _render_image(result, msg_idx)
     _render_strategy(result, msg_idx)
     _render_eval_scores(result)
 
@@ -267,7 +286,7 @@ def _render_result(result: AgentState, msg_idx: int = 0) -> None:
 # ── Download helper ────────────────────────────────────────────────────────────
 def _download_button(
     label: str,
-    data: str,
+    data: str | bytes,
     filename: str,
     mime: str,
     key: str,
@@ -415,7 +434,7 @@ def main() -> None:
 
         # Run the workflow with a spinner (eval runs in background thread)
         with st.chat_message("assistant"):
-            st.caption("_May take ~30-50 seconds more for blog posts and multi-format intents_")
+            st.caption("In a moment…\n_(May take ~20-30 seconds more for blog posts and multi-format intents)_")
             with st.spinner("Thinking…"):
                 try:
                     result, eval_future = workflow_run_async(
