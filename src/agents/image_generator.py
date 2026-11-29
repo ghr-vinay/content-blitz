@@ -1,7 +1,7 @@
 from typing import Any
 
 from src.agents.base_agent import BaseAgent
-from src.core.models import ImageResult
+from src.core.models import DEFAULT_IMAGE_SIZE, ImageResult
 from src.integrations.base_tool import BaseImageTool, BaseLLMClient
 from src.utils.logger import get_logger
 
@@ -58,7 +58,7 @@ class ImageGeneratorAgent(BaseAgent):
     def run(self, state: dict[str, Any]) -> dict[str, Any]:
         user_request: str = (state.get("clarified_user_query") or state.get("user_query", "")).strip()
         style: str = state.get("image_style", "photorealistic")
-        size: str = state.get("image_size", "1024x1024")
+        size: str = state.get("image_size", DEFAULT_IMAGE_SIZE)
         is_refinement: bool = state.get("is_refinement", False)
         existing_result: ImageResult | None = state.get("image_result") if is_refinement else None
 

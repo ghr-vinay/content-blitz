@@ -223,7 +223,7 @@ search:
   num_results: 5         # number of SERP results per query
 
 image:
-  size: "1024x1024"      # 1024x1024 | 1792x1024 | 1024x1792
+  size: "1536x864"       # 1536x864 (16:9) | 1024x1280 (4:5) | 1024x1024 (1:1)
   quality: auto          # options: low | medium | high | auto
 
 eval:

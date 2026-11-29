@@ -6,6 +6,7 @@ from typing import Any, Optional
 import yaml
 from dotenv import load_dotenv
 
+from src.core.models import DEFAULT_IMAGE_SIZE
 from src.utils.logger import get_logger, configure_logging
 
 logger = get_logger(__name__)
@@ -146,7 +147,7 @@ class Config:
 
     @property
     def image_size(self) -> str:
-        return self._data.get("services", {}).get("image", {}).get("size", "1024x1024")
+        return self._data.get("services", {}).get("image", {}).get("size", DEFAULT_IMAGE_SIZE)
 
     @property
     def image_quality(self) -> str:

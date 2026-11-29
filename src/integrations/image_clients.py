@@ -7,12 +7,12 @@ from openai import OpenAI
 from openai.types import ImagesResponse
 from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 
+from src.core.models import DEFAULT_IMAGE_SIZE
 from src.integrations.base_tool import BaseImageTool
 from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
-ImageSize = Literal["1024x1024", "1792x1024", "1024x1792"]
 ImageQuality = Literal["low", "medium", "high", "auto"]
 
 
@@ -22,7 +22,7 @@ class DallE3Client(BaseImageTool):
     def __init__(
         self,
         api_key: str,
-        size: ImageSize = "1024x1024",
+        size: str = DEFAULT_IMAGE_SIZE,
         quality: ImageQuality = "auto",
     ) -> None:
         self._client = OpenAI(api_key=api_key)
@@ -34,7 +34,7 @@ class DallE3Client(BaseImageTool):
 
     def generate_image(self, prompt: str, **kwargs: Any) -> str:
         """Return a temporary PNG path, with optional size and quality overrides."""
-        size: ImageSize = kwargs.get("size", self._size)
+        size: str = kwargs.get("size", self._size)
         quality: ImageQuality = kwargs.get("quality", self._quality)
 
         logger.debug(
@@ -67,7 +67,7 @@ class DallE3Client(BaseImageTool):
         stop=stop_after_attempt(3),
         reraise=True,
     )
-    def _request_image(self, prompt: str, size: ImageSize, quality: ImageQuality) -> ImagesResponse:
+    def _request_image(self, prompt: str, size: str, quality: ImageQuality) -> ImagesResponse:
         return self._client.images.generate(
             model="gpt-image-2.6-flare",
             prompt=prompt,

@@ -4,6 +4,9 @@ from typing import Optional
 from pydantic import BaseModel, Field
 
 
+DEFAULT_IMAGE_SIZE = "1536x864"
+
+
 class ResearchResult(BaseModel):
     """Output contract for the Deep Research Agent."""
 
@@ -51,7 +54,7 @@ class ImageResult(BaseModel):
     url: str
     prompt_used: str
     style: str = "photorealistic"
-    size: str = "1024x1024"
+    size: str = DEFAULT_IMAGE_SIZE
 
 
 class EvalScore(BaseModel):
@@ -78,7 +81,7 @@ class AgentState(BaseModel):
     is_refinement: bool = False            # True when user is iterating on prior output
     linkedin_post_type: str = "general"
     image_style: str = "photorealistic"
-    image_size: str = "1024x1024"
+    image_size: str = DEFAULT_IMAGE_SIZE
     research: Optional[ResearchResult] = None
     blog_post: Optional[BlogPost] = None
     linkedin_post: Optional[LinkedInPost] = None

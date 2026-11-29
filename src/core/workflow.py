@@ -19,7 +19,7 @@ from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
 from langchain_core.tracers.run_collector import RunCollectorCallbackHandler
 
 from src.core.config import Config
-from src.core.models import AgentState, EvalScore
+from src.core.models import DEFAULT_IMAGE_SIZE, AgentState, EvalScore
 from src.core.router import build_app
 from src.eval.llm_eval import evaluate_agent_state
 from src.utils.logger import get_logger
@@ -45,7 +45,7 @@ def run(
     user_query: str,
     *,
     image_style: str = "photorealistic",
-    image_size: str = "1024x1024",
+    image_size: str = DEFAULT_IMAGE_SIZE,
     linkedin_post_type: str = "general",
     conversation_history: list[dict] | None = None,
     config: Config | None = None,
@@ -86,7 +86,7 @@ def run_non_blocking_eval(
     user_query: str,
     *,
     image_style: str = "photorealistic",
-    image_size: str = "1024x1024",
+    image_size: str = DEFAULT_IMAGE_SIZE,
     linkedin_post_type: str = "general",
     conversation_history: list[dict] | None = None,
     config: Config | None = None,
@@ -194,7 +194,7 @@ def _graph_state_to_agent_state(state: GraphState) -> AgentState:
         is_refinement=state.get("is_refinement", False),
         linkedin_post_type=state.get("linkedin_post_type", "general"),
         image_style=state.get("image_style", "photorealistic"),
-        image_size=state.get("image_size", "1024x1024"),
+        image_size=state.get("image_size", DEFAULT_IMAGE_SIZE),
         research=state.get("research"),
         blog_post=state.get("blog_post"),
         linkedin_post=state.get("linkedin_post"),

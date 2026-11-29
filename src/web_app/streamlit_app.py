@@ -29,7 +29,7 @@ if str(_PROJECT_ROOT) not in sys.path:
 import streamlit as st
 
 from src.core.config import Config
-from src.core.models import AgentState
+from src.core.models import DEFAULT_IMAGE_SIZE, AgentState
 from src.core.workflow import reset_app
 from src.core.workflow import run as workflow_run
 from src.core.workflow import run_non_blocking_eval as workflow_run_async
@@ -88,10 +88,15 @@ def _render_sidebar() -> dict:
             index=0,
         )
 
+        image_size_labels = {
+            DEFAULT_IMAGE_SIZE: f"{DEFAULT_IMAGE_SIZE} (16:9)",
+            "1024x1280": "1024x1280 (4:5)",
+            "1024x1024": "1024 × 1024 (1:1)",
+        }
         image_size = st.selectbox(
             "Image Size",
-            ["1024x1024", "1792x1024", "1024x1792"],
-            index=0,
+            options=tuple(image_size_labels),
+            format_func=image_size_labels.__getitem__,
         )
 
         st.divider()
@@ -434,7 +439,7 @@ def main() -> None:
 
         # Run the workflow with a spinner (eval runs in background thread)
         with st.chat_message("assistant"):
-            st.caption("In a moment…\n_(May take ~20-30 seconds more for blog posts and multi-format intents)_")
+            st.caption("In a moment…\n_(May take ~20-30 seconds more for image generation and multi-format intents)_")
             with st.spinner("Thinking…"):
                 try:
                     result, eval_future = workflow_run_async(

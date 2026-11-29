@@ -10,7 +10,7 @@ search:
 
 image:
   provider: dalle3          # primary image provider
-  size: "1024x1024"
+  size: "1536x864"
   quality: auto             # options: low | medium | high | auto
 
 eval:
